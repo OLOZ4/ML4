@@ -1,0 +1,44 @@
+%!TEX program = xelatex
+% Kompiliuoti su XeLaTeX (reikia paleisti du kartus). Šalia turi būti isi-ataskaita.cls ir logo-vu.png.
+\documentclass{isi-ataskaita}
+
+\usepackage{titlesec}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsubsection}
+  {1em}
+  {}
+
+\titlespacing*{\subsubsection}
+  {0pt}
+  {\baselineskip}
+  {\bigskipamount}
+% ------------------------------------------------------ Titulinio lapo duomenys --
+% Kiekvienam autoriui – po vieną eilutę: \autorius{Vardas Pavardė}{el. paštas}
+\autorius{Benediktas Juozapaitis}{benediktas.juozapaitis@mif.stud.vu.lt}
+\autorius{Tauras Petrauskas}{tauras.petrauskas@mif.stud.vu.lt}
+\autorius{Martynas Mataitis}{martynas.mataitis@mif.stud.vu.lt}
+\darbopavadinimas{Apvaliai šlifuotų deimantų aibės duomenų klasifikavimas}
+\darbotipas{Laboratorinis darbas}
+\vertintojas{Prof. Dr. Jolita Bernatavičienė}
+\miestas{Vilnius}
+\metai{2026}
+
+% =============================================================================
+\begin{document}
+
+\isititlepage
+
+\include{skyriai/1-ivadas}
+\include{skyriai/2-duomenys}
+\include{skyriai/3-metodika}
+\include{skyriai/4-individualus}
+\include{skyriai/5-palyginimas}
+\include{skyriai/6-isvados}
+
+\appendix
+\include{references}
+\include{priedai}
+
+\end{document}
