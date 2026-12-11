@@ -3,10 +3,46 @@
 \newpage
 
 \section{Įvadas}
-Tekstas.
+%\subsection{Duomenų aibė}
 
-\subsection{Tikslas}
-Tekstas.
+\subsection{Darbo tikslas}
+
+Šio laboratorinio darbo tikslas yra susipažinti su klasifikavimo procesu, išmokti parinkti tinkamus klasifikatorių algoritmus ir jų parametrus apvaliai šlifuotų deimantų aibei ir įvertinti klasifikatorių klasifikavimo kokybę originalioje apvaliai šlifuotų deimantų erdvėje.
 
 \subsection{Uždaviniai}
-Tekstas.
+Žemiau pateikiami uždaviniai, kuriuos bus siekiama įgyvendinti šio darbo metu:
+
+\begin{itemize}
+    \item Suprasti, koks yra duomenų apdorojimo klasifikavimo ir vertinimo procesas
+    \item Suprasti ir mokėti paaiškinti, kaip veikia skirtingi klasifikavimo algoritmai
+    \item Mokėti parinkti pagrindines klasifikavimo metrikas ir mokėti argumentuoti pasirinkimą
+    \item Mokėti interpretuoti klasifikavimo rezultatus
+\end{itemize}
+
+\subsection{Darbo planas}
+
+Žemiau yra pateikiamas darbo planas, pagal kurį buvo atliktas šis laboratorinis darbas:\bigskip
+
+
+\begin{enumerate}
+    \item Nuspręsti ir pagrįsti pagal kokius rodiklius bus veritinami modeliai
+    \item Aibės padalinimas ir Apdorojimas:
+    \begin{enumerate}
+        \item Pašalinti stipriai koreliuojančius požymius
+        \item Užpildyti netinkamas ir praleistas reikšmes
+        \item Padalinti stratifikuotai aibę į mokymo ir testavimo aibes $80/20$ santykiu
+        \item Mokymo aibę padalinti į 5 lygias stratifikuotas dalis, kurios bus naudojamos kryžminei validacijai
+    \end{enumerate}
+    \item Išbandyti 5 algoritmus naudojant kryžminę validaciją ir iš jų pasirinkti nagrinėti 3 geriausiai pasirodžiusius pagal numatytą rodiklį \textit{(Naudojant kryžminę validaciją dimencijų mažinimą ir normavimą taikyti mokymo aibei ir tas pačias vertes pritaikyti validavimo aibei/fold'ui.)}
+    \item Optimizuoti klasifikavimo algoritmus ir surasti optimalius algoritmų parametrus
+    \item Treniruoti klasifikavimo algoritmus naudojant visą mokymo aibę ir testuoti naudojant testavimo aibę.
+    \ Palyginti rezultatus tarpusavyje, išrinkti geriausią klasifikatorių
+\end{enumerate}
+
+\subsection{Duomenų aibės aprašymas}
+
+Tyrime naudojama duomenų aibė, kurioje aprašomos apvaliai šlifuotų deimantų
+charakteristikos. Aibę sudaro 4200 objektų ir kiekvienas objektas turi po 19 skaitinių požymių.
+Požymis class nurodo deimanto spalvingumą pagal Amerikos gemologijos instituto (angl.
+Gemological Institute of America) skalę nuo D iki Z (D – bespalvis, Z – spalvotas). Duotoje
+duomenų aibėje objektai klasifikuojami tik į tris iš šių klasių – G, H bei I.

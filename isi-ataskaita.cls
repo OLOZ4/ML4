@@ -101,6 +101,20 @@
   labelsep=0pt,align=left,topsep=3pt,partopsep=0pt,parsep=0pt,itemsep=0pt,
   before=\vspace{1.5pt}\setlength{\parskip}{0pt}\linespread{1.047}\selectfont,after=\vspace{-4.3pt}}
 
+\setlist[enumerate,2]{
+    label=\arabic{enumi}.\arabic*.,
+    ref=\arabic{enumi}.\arabic*,
+    leftmargin=0.5cm,
+    labelsep=0pt
+}
+
+\setlist[enumerate,3]{
+    label=\arabic{enumi}.\arabic{enumii}.\arabic*.,
+    ref=\arabic{enumi}.\arabic{enumii}.\arabic*,
+    leftmargin=1cm,
+    labelsep=0pt
+}
+
 % ------------------------------------------------ Iliustracijos ir lentelės --
 % Numeracija: skyriaus nr. + eilės nr. skyriuje (pvz., 3.1).
 \usepackage{graphicx}
