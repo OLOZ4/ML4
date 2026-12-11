@@ -129,7 +129,7 @@
 % Paveikslas: centruotas, pavadinimas apačioje („3.1 pav. Pavadinimas“).
 \captionsetup[figure]{name=pav.,labelsep=space,justification=centering,skip=6pt}
 % Lentelė: pavadinimas viršuje, kairėje („3.1 lentelė. Pavadinimas“).
-\captionsetup[table]{name=lentelė,labelsep=period,justification=raggedright,
+\captionsetup[table]{name=lentelė,position=top,labelsep=period,justification=raggedright,
   singlelinecheck=false,skip=4pt,margin={1.95cm,0pt}}
 \setlength{\arrayrulewidth}{0.5pt}
 \setlength{\tabcolsep}{0.19cm}
