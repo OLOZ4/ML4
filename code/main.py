@@ -30,10 +30,21 @@ def main():
 
     print()
     print("=" * 60)
-    print("3 dalis: 5 klasifikatoriai su CV (Micro-F1, Balanced Accuracy)")
+    print("3 dalis: 5 klasifikatoriai su CV (Micro-F1, Kappa)")
     print("=" * 60)
     import model_evaluation as t3
     t3.run_model_evaluation()
+
+    print("4 dalis (parametru paieška) paleidžiama RANKA")
+    print("python3 code/src/tune_and_test.py tree|forest|svm")
+    #Rasti parametrai surašomi i code/best_params.json, kurį naudoja 5 dalis.
+
+    print()
+    print("=" * 60)
+    print("5 dalis: galutinis modelių palyginimas (best_params.json)")
+    print("=" * 60)
+    import model_comparison as t5
+    t5.run_comparison()
 
 
 if __name__ == "__main__":

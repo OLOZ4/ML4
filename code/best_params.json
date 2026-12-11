@@ -1,0 +1,31 @@
+{
+  "random_state": 42,
+  "classifiers": {
+    "Decision Tree": {
+      "algorithm": "tree",
+      "params": {
+        "criterion": "gini",
+        "max_depth": 10,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2
+      }
+    },
+    "Random Forest": {
+      "algorithm": "forest",
+      "params": {
+        "max_depth": 10,
+        "max_features": "log2",
+        "min_samples_leaf": 1,
+        "n_estimators": 100
+      }
+    },
+    "SVM (RBF)": {
+      "algorithm": "svm",
+      "params": {
+        "C": 100,
+        "gamma": 0.01,
+        "kernel": "rbf"
+      }
+    }
+  }
+}
