@@ -76,9 +76,92 @@ Po koreliuotų požymių šalinimo išliko šie rodikliai:
     \end{itemize}
 
 \subsection{Imčių padalijimas}
-Tekstas.
+Tolimesniam klasifikavimui atlikti originali duomenų aibė buvo stratifikuotai padalinta į dvi dalis - mokymo aibę ir testavimo aibę 80/20 santykiu taip, kad kiekvienoje išliktų visų klasių objektų proporcija. Žemiau pavaizduotoje iliustracijoje parodoma padalinimo vizualizacija pagal klases:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{visuals//2/split_80_20.png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+Toliau, mokymo aibę daliname į 5 dalis taip, kad visose dalyse būtų proporcingai visų klasių objektų - šios aibės bus skirtos testuoti ir optimizuoti modelius naudojant kryžminę validaciją. Žemiau pateiktoje iliustracijoje pateikiama skirtingų klasių objektų pasiskirstymas kiekviename fold'e: 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{visuals//2/folds_5.png}
+    \caption{Enter Caption}
+    \label{fig:placeholder1}
+\end{figure}
 
 \subsection{Kokybės matų pasirinkimas}
-Tekstas.
+
+Kaip pirminį kokybės įvertinimo matą pasirinkome \textbf{Macro F1}, nes: 
+
+\begin{itemize}
+    \item Visos klasės yra vienodai svarbios ir šis matas suteikia vienodus svorius visoms klasėms
+    \item Prastas vienos klasės klasifikavimas iš karto atsispindi bendroje mato reikšmėje
+\end{itemize}
+
+
+Macro F1 yra skaičiuojamas pirmiausia suskaičiuojant F1 kiekvienai klasei individualiai ir tada imant bendrą visų klasių F1 vidurkį. Taip kiekvienai klasei suteikiamas vienodas svoris galutiniame rodiklyje.
+
+Pirmiausia kiekvienai klasei suskaičiuojame precision ir recall naudodami formules:
+
+\begin{equation}
+\text{Precision}_i = \frac{TP_i}{TP_i + FP_i}
+\end{equation}
+
+\begin{equation}
+\text{Recall}_i = \frac{TP_i}{TP_i + FN_i}
+\end{equation}
+
+Tada kiekvienai klasei yra apskaičiuojamas F1 kaip harmoninis precision ir recall vidurkis:
+\begin{equation}
+F1_i = 2 \cdot
+\frac{\text{Precision}_i \cdot \text{Recall}_i}
+{\text{Precision}_i + \text{Recall}_i}
+\end{equation}
+
+Galiausiai visų klasių F1 matus sudedame ir padaliname iš klasių kiekio. Žemiau pavaizduojamas skaičiavimas mūsų atveju, kai turime tik tris klases:
+\begin{equation}
+\text{Macro F1} = \frac{F1_1 + F1_2 + F1_3}{3}
+\end{equation}
+
+Siekiame, kad Macro F1 būtų kuo didesnis, idealiu atveju lygus 1
+
+
+\bigskip Antriniu kokybės matu pasirinkome \textbf{Cohen's Kappa (κ)}, kuris parodo, kiek klasifikavimo algoritmas sutampa su tikrosiomis klasėmis, įvertinus tikimybę, kad toks sutapimas galėtų atsirasti atsitiktinai. Kitaip tariant, šis rodiklis parodo, kiek patikimai algoritmas klasifikuoja duomenis, palyginti su atsitiktiniu klasifikavimu.
+
+Skaičiuojame:
+
+
+\begin{equation}
+P_o = \frac{\sum_{i=1}^{K} C_{ii}}{N}
+\end{equation}
+
+\begin{equation}
+P_e =
+\sum_{i=1}^{K}
+\left(\frac{C_{i+}}{N}\right)
+\left(\frac{C_{+i}}{N}\right)
+\end{equation}
+
+\begin{equation}
+\kappa = \frac{P_o-P_e}{1-P_e}
+\end{equation}
+
+Čia 
+\begin{itemize}
+    \item $K$ – klasių skaičius.
+    \item $N$ – bendras klasifikuojamų objektų skaičius.
+    \item $C_{ii}$ – teisingai suklasifikuotų objektų skaičius.
+    \item $C_{i+}$ – tikrasis $i$-osios klasės objektų skaičius.
+    \item $C_{+i}$ – algoritmu $i$-ajai klasei priskirtų objektų skaičius.
+    \item $P_o$ – stebima teisingo klasifikavimo dalis.
+    \item $P_e$ – atsitiktinio sutapimo tikimybė.
+    \item $\kappa$ – Cohen's Kappa koeficientas.
+\end{itemize}
 
 \subsection{Algoritmų pasirinkimas}
+
