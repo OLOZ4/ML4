@@ -3,15 +3,82 @@
 Tekstas.
 
 \subsection{Duomenų apdorojimas}
-Tekstas.
+
+\subsubsection{Reikšmių užpildymas}
+
+\textbf{carat} – trūkstamos, lygios nuliui ir neigiamos carat reikšmės buvo užpildytos skaičiuojant kandidatines reikšmes pagal kitus rodiklius:
+\begin{itemize}
+    \item $price/price\_per\_carrat$
+    \item $carat\_per\_volume * V$
+    \item $price\_per_volume * V / price\_per\_carat$
+\end{itemize}
+
+Jeigu bent 2 iš šių reikšmių sutampa – carat rodiklį ja užpildome. Kitu atveju - naudojame tiesinę regresiją pagal rodiklius x, y ir z. Šiais rodikliais labai tiksliai galima buvo nustatyti deimanto masę, nes tai yra deimanto geometriniai išmatavimai. Tai rodo aukštas tiesinės regresijos determinacijos koeficientas $R^2 = 0.89$.
+
+\textbf{price} – trūkstamos, lygios nuliui ir neigiamos reikšmės buvo pildomos taip pat, kaip ir carat rodiklio. Naudotos kandidatinės reikšmės gaunamos iš formulių:
+\begin{itemize}
+    \item $price\_per_carat * carat$
+    \item $price\_per\_volume * V$
+    \item $price\_per\_carat * carat\_per\_volume * V$
+\end{itemize}
+
+Kitais atvejais – naudojame tiesinę regresiją pagal rodiklius carat ir class, nes deimanto kaina priklauso nuo klasės ir deimanto masės. Šios tiesinės regresijos determinacijos koeficientas $R^2 = 0.31$.
+
+\textbf{x, y, z} – trūkstamos, lygios nuliui ir neigiamos reikšmės pildomos taip pat, kaip ir carat bei price. Naudotos formulės:
+
+$x:$
+pabaigti 
+\begin{itemize}
+    \item $a$
+    \item $b$
+    \item $c$
+    \item $d$
+\end{itemize}
+
+\subsubsection{Koreliuotų požymių šalinimas}
+
+Iš duomenų aibės devyniolikos požymių buvo pašalinti vienuolika. Požymiai buvo šalinti taikant tokią taisyklę: jei dviejų požymių koreliacijos koeficientas |r| > 0.95, tada šaliname tą požymį, kurio koreliacijos koeficiento |r| vidurkis yra mažesnis lyginant su visais likusiais rodikliais. Kitaip tariant, paliekame unikalesnį požymį visos duomenų aibės atžvilgiu. Tai atliekame iteraciškai iki kol nebelieka dviejų rodiklių kurių koreliacijos koeficientas |r| > 0.95.
+Žemiau pateikiama lentelė, kurioje nurodoma, kokie požymiai buvo pašalinti ir su kokiu požymiu jie koreliavo:
+
+\begin{table}[H]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{|l|l|l|}
+
+\hline
+\textbf{Šalinamas 			požymis} & \textbf{\textbar{}r\textbar{}} & \textbf{Paliekamas 			požymis} \\ \hline
+area\_xz                      & 1                              & area\_yz                       \\ \hline
+depth\_ratio                  & 0.999                          & dimension\_cv                  \\ \hline
+x                             & 0.999                          & mean\_dimension                \\ \hline
+y                             & 0.999                          & mean\_dimension                \\ \hline
+carat                         & 0.999                          & volume\_xyz                    \\ \hline
+price\_per\_volume            & 0.999                          & price\_per\_carat              \\ \hline
+area\_xy                      & 0.997                          & area\_yz                       \\ \hline
+z                             & 0.995                          & mean\_dimension                \\ \hline
+area\_yz                      & 0.995                          & volume\_xyz                    \\ \hline
+mean\_dimension               & 0.981                          & volume\_xyz                    \\ \hline
+depth                         & 0.967                          & dimension\_cv                  \\ \hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Po koreliuotų požymių šalinimo išliko šie rodikliai:
+
+    \begin{itemize}
+        \item table
+        \item price
+        \item volume\_xyz
+        \item price\_per\_carat
+        \item length\_width\_ratio
+        \item table\_depth\_ratio
+        \item carat\_per\_volume
+        \item dimension\_cv
+    \end{itemize}
 
 \subsection{Imčių padalijimas}
 Tekstas.
 
 \subsection{Kokybės matų pasirinkimas}
-Tekstas.
-
-\subsection{Parametrų paieškos scenarijus}
 Tekstas.
 
 \subsection{Algoritmų pasirinkimas}
