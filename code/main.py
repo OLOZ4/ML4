@@ -28,6 +28,13 @@ def main():
     import stratified_split as t2
     t2.make_stratified_split()
 
+    print()
+    print("=" * 60)
+    print("3 dalis: 5 klasifikatoriai su CV (Micro-F1, Balanced Accuracy)")
+    print("=" * 60)
+    import model_evaluation as t3
+    t3.run_model_evaluation()
+
 
 if __name__ == "__main__":
     main()

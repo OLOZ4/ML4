@@ -26,7 +26,7 @@ PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..
 # =============================================================================
 SETTINGS = {
     "input_csv":       os.path.join(PROJECT_ROOT, "code/a05/A05.csv"),
-    "output_csv":      os.path.join(PROJECT_ROOT, "datasets/a05.csv"),
+    "output_csv":      os.path.join(PROJECT_ROOT, "code/a05/a05_prepared.csv"),
 
     # baziniai stulpeliai, kuriuos galima atkurti iš kitų rodiklių
     "base_columns":    ["carat", "price", "x", "y", "z"],

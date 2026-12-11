@@ -31,7 +31,7 @@ PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..
 # NUSTATYMAI (keisk čia)
 # =============================================================================
 SETTINGS = {
-    "dataset_csv":   os.path.join(PROJECT_ROOT, "datasets/a05.csv"),
+    "dataset_csv":   os.path.join(PROJECT_ROOT, "code/a05/a05_prepared.csv"),
     "visual_dir":    os.path.join(PROJECT_ROOT, "visuals/2"),
     "plot":          {"width": 12, "height": 5, "dpi": 150},
 
@@ -187,8 +187,6 @@ def plot_folds(dev, folds):
             ax.text(x, bottom[xs.tolist().index(x)] + p / 2, f"{p:.1f}%",
                     ha="center", va="center", fontsize=8)
         bottom += props
-    ax.axhline(100 / len(classes), color="red", linestyle="--", linewidth=1,
-               label=f"idealus {100 / len(classes):.1f} %")
     ax.set_xticks(xs)
     ax.set_xticklabels([f"fold {i}" for i in xs])
     ax.set_ylabel("Klasės dalis fold'e (%)")
