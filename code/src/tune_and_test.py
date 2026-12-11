@@ -108,24 +108,30 @@ def tune_and_test(key):
     cfg = SETTINGS["classifiers"][key]
     print(f"=== {cfg['name']} ({key}) ===\n")
 
-    # tie patys paskirstymai ir fold'ai kaip 2-3 dalyse
-    df = s2.load_dataset()
-    dev, test = s2.split_80_20(df)
-    folds = s2.make_folds(dev)
+    # tie patys paskirstymai ir fold'ai kaip 2-3 dalyse (bevedysena)
+    df = s2.load_dataset(verbose=False)
+    dev, test = s2.split_80_20(df, verbose=False)
+    folds = s2.make_folds(dev, verbose=False)
     X_dev, y_dev = dev.drop(columns="class"), dev["class"]
     X_test, y_test = test.drop(columns="class"), test["class"]
     classes = sorted(y_dev.unique())
 
     # --- 1. hiperparametru paieška (GridSearchCV, tie patys fold'ai) ---
+    # kiekviena kombinacija: parametrai + CV Micro-F1 + Kappa
     model_for_grid = make_model(key, {})
     grid = GridSearchCV(model_for_grid, cfg["grid"], cv=folds,
-                        scoring="f1_micro", n_jobs=-1)
+                        scoring="f1_micro", n_jobs=-1, return_train_score=False)
     grid.fit(X_dev, y_dev)
-    best = grid.best_params_
-    print(f"Geriausi parametrai: {best}")
-    print(f"Geriausias CV Micro-F1: {grid.best_score_:.4f}\n")
 
-    # atskirame CV eigoje su geriausiais parametrais (per foldus)
+    print("Parametru kombinacijos (CV Micro-F1 / Kappa):")
+    cv_results = grid.cv_results_
+    for params, mean_f1 in zip(cv_results["params"], cv_results["mean_test_score"]):
+        print(f"  {params}  ->  F1 = {mean_f1:.4f}")
+    best = grid.best_params_
+    print(f"\nGeriausia kombinacija: {best}")
+    print(f"  CV Micro-F1: {grid.best_score_:.4f}")
+
+    # Kappa geriausiai kombinacijai (atskira CV eiga)
     cv_rows = []
     for fold_no, (tr, va) in enumerate(folds, start=1):
         m = make_model(key, best)
@@ -136,9 +142,7 @@ def tune_and_test(key):
                                              average="micro"),
                         "kappa": cohen_kappa_score(y_dev.iloc[va], pred)})
     cv_df = pd.DataFrame(cv_rows)
-    print(f"CV su geriausiais parametrais (mean ± SD):")
-    print(f"  Micro-F1: {cv_df.micro_f1.mean():.4f} ± {cv_df.micro_f1.std():.4f}")
-    print(f"  Kappa:    {cv_df.kappa.mean():.4f} ± {cv_df.kappa.std():.4f}\n")
+    print(f"  CV Kappa:    {cv_df.kappa.mean():.4f} ± {cv_df.kappa.std():.4f}\n")
 
     # --- 2. galutinis modelis: fit ant visu 80 %, testas su 20 % ---
     final = make_model(key, best)
@@ -147,11 +151,8 @@ def tune_and_test(key):
 
     test_f1 = f1_score(y_test, pred_test, average="micro")
     test_kappa = cohen_kappa_score(y_test, pred_test)
-    test_acc = accuracy_score(y_test, pred_test)
     print(f"TESTAS (fit ant visu 80 %, testuota su 20 %):")
-    print(f"  Micro-F1: {test_f1:.4f}")
-    print(f"  Kappa:    {test_kappa:.4f}")
-    print(f"  Accuracy: {test_acc:.4f}\n")
+    print(f"  Micro-F1: {test_f1:.4f}   Kappa: {test_kappa:.4f}\n")
 
     # --- 3. ROC kreive (one-vs-rest, macro vidurkis) ---
     plot_roc(final, X_test, y_test, classes, cfg["name"], key)
@@ -159,8 +160,7 @@ def tune_and_test(key):
     return {"key": key, "name": cfg["name"], "best_params": best,
             "cv_f1_mean": cv_df.micro_f1.mean(), "cv_f1_sd": cv_df.micro_f1.std(),
             "cv_kappa_mean": cv_df.kappa.mean(), "cv_kappa_sd": cv_df.kappa.std(),
-            "test_f1": test_f1, "test_kappa": test_kappa,
-            "test_acc": test_acc}
+            "test_f1": test_f1, "test_kappa": test_kappa}
 
 
 def plot_roc(model, X_test, y_test, classes, name, key):

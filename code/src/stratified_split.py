@@ -44,52 +44,55 @@ SETTINGS = {
 # =============================================================================
 # Žingsniai
 # =============================================================================
-def load_dataset(path=None):
+def load_dataset(path=None, verbose=True):
     df = pd.read_csv(path or SETTINGS["dataset_csv"])
-    print(f"Aibė: {len(df)} objektų, {df['class'].nunique()} klasės "
-          f"({', '.join(sorted(df['class'].unique()))})")
-    print("Klasės pasiskirstymas:")
-    for cls, n in df["class"].value_counts().sort_index().items():
-        print(f"  {cls}: {n} ({100 * n / len(df):.1f} %)")
+    if verbose:
+        print(f"Aibė: {len(df)} objektų, {df['class'].nunique()} klasės "
+              f"({', '.join(sorted(df['class'].unique()))})")
+        print("Klasės pasiskirstymas:")
+        for cls, n in df["class"].value_counts().sort_index().items():
+            print(f"  {cls}: {n} ({100 * n / len(df):.1f} %)")
     return df
 
 
-def split_80_20(df):
+def split_80_20(df, verbose=True):
     """Stratifikuotas 80/20 padalinimas (nekintamas dėl random_state)."""
     dev, test = train_test_split(
         df, test_size=SETTINGS["test_size"],
         stratify=df["class"], random_state=SETTINGS["random_state"])
 
-    print(f"\n80/20 padalinimas (test_size={SETTINGS['test_size']}, "
-          f"random_state={SETTINGS['random_state']}):")
-    print(f"  mokymo (development): {len(dev)} objektų")
-    print(f"  testavimo:             {len(test)} objektų")
-    print("  klasės            development        test")
-    for cls in sorted(df["class"].unique()):
-        n_dev = (dev["class"] == cls).sum()
-        n_test = (test["class"] == cls).sum()
-        print(f"    {cls}:          {n_dev:>6} ({100 * n_dev / len(dev):4.1f} %)"
-              f"   {n_test:>6} ({100 * n_test / len(test):4.1f} %)")
+    if verbose:
+        print(f"\n80/20 padalinimas (test_size={SETTINGS['test_size']}, "
+              f"random_state={SETTINGS['random_state']}):")
+        print(f"  mokymo (development): {len(dev)} objektų")
+        print(f"  testavimo:             {len(test)} objektų")
+        print("  klasės            development        test")
+        for cls in sorted(df["class"].unique()):
+            n_dev = (dev["class"] == cls).sum()
+            n_test = (test["class"] == cls).sum()
+            print(f"    {cls}:          {n_dev:>6} ({100 * n_dev / len(dev):4.1f} %)"
+                  f"   {n_test:>6} ({100 * n_test / len(test):4.1f} %)")
     return dev, test
 
 
-def make_folds(dev):
+def make_folds(dev, verbose=True):
     """80 % dalis -> 5 stratifikuoti fold'ai (fiksuotas seed)."""
     skf = StratifiedKFold(n_splits=SETTINGS["n_folds"], shuffle=True,
                           random_state=SETTINGS["random_state"])
     folds = list(skf.split(dev, dev["class"]))
 
-    print(f"\n{SETTINGS['n_folds']} stratifikuoti fold'ai "
-          f"(StratifiedKFold, shuffle=True, random_state={SETTINGS['random_state']}):")
-    header = "  klasė      " + "".join(
-        f"fold{i + 1:>7}" for i in range(SETTINGS["n_folds"]))
-    print(header)
-    for cls in sorted(dev["class"].unique()):
-        counts = [int((dev["class"].iloc[val].values == cls).sum())
-                  for _, val in folds]
-        print(f"  {cls}:     " + "".join(f"{c:>11}" for c in counts))
-    sizes = [len(val) for _, val in folds]
-    print(f"  dydis      " + "".join(f"{s:>11}" for s in sizes))
+    if verbose:
+        print(f"\n{SETTINGS['n_folds']} stratifikuoti fold'ai "
+              f"(StratifiedKFold, shuffle=True, random_state={SETTINGS['random_state']}):")
+        header = "  klasė      " + "".join(
+            f"fold{i + 1:>7}" for i in range(SETTINGS["n_folds"]))
+        print(header)
+        for cls in sorted(dev["class"].unique()):
+            counts = [int((dev["class"].iloc[val].values == cls).sum())
+                      for _, val in folds]
+            print(f"  {cls}:     " + "".join(f"{c:>11}" for c in counts))
+        sizes = [len(val) for _, val in folds]
+        print(f"  dydis      " + "".join(f"{s:>11}" for s in sizes))
     return folds
 
 
