@@ -1,0 +1,33 @@
+"""
+ML4 — dimensijų mažinimas klasterizavime (Python versija)
+
+Pagrindinis paleidimo failas: vykdo visas užduotis iš eilės.
+Kiekviena užduotis — atskiras modulis src/ aplanke.
+"""
+
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
+
+
+def main():
+    print("=" * 60)
+    print("1 užduotis: duomenų paruošimas")
+    print("=" * 60)
+    import pre_processing as t1
+    df = t1.preprocess()
+    df.to_csv(t1.SETTINGS["output_csv"], index=False)
+    print(f"\nIšsaugota: {t1.SETTINGS['output_csv']} "
+          f"({len(df)} eilučių, {len(df.columns)} stulpelių)")
+
+    print()
+    print("=" * 60)
+    print("2 dalis: stratifikuotas 80/20 ir 5 fold'ų paskirstymas")
+    print("=" * 60)
+    import stratified_split as t2
+    t2.make_stratified_split()
+
+
+if __name__ == "__main__":
+    main()
