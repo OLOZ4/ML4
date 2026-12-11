@@ -182,7 +182,7 @@ Norėdami išsiaiškinti, kurie algoritmai geriausiai klasifikuoja šios aibės 
 Kiekvienas algoritmas buvo leistas su numatytaisiais parametrais:
 
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \caption{Klasifikavimo algoritmų parametrai}
 \label{tab:algorithm_parameters}
@@ -220,5 +220,37 @@ SVM (RBF) &
 \end{tabular}
 \end{table}
 
-Klasifikave objektus, gavome tokius rezultatus:
+Klasifikavę objektus, naudojant CV (5 it.) gavome tokius rezultatus:
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{visuals//3/cv_boxplots.png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+
+Tikslūs duomenys, naudoti vizualizacijai:
+
+
+\begin{table}[H]
+\centering
+\caption{Klasifikavimo algoritmų rezultatų palyginimas}
+\label{tab:classification_results}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Klasifikatorius} & \textbf{Micro-F1} & \textbf{Kappa} \\
+\hline
+Random Forest & $0.5106 \pm 0.0178$ & $0.2659 \pm 0.0267$ \\
+\hline
+SVM (RBF) & $0.4994 \pm 0.0285$ & $0.2493 \pm 0.0427$ \\
+\hline
+Decision Tree & $0.4647 \pm 0.0200$ & $0.1970 \pm 0.0300$ \\
+\hline
+KNN & $0.4046 \pm 0.0137$ & $0.1073 \pm 0.0206$ \\
+\hline
+Naive Bayes & $0.3851 \pm 0.0137$ & $0.0796 \pm 0.0206$ \\
+\hline
+\end{tabular}
+\end{table}
+
+Kaip matome, Random Forest, SVM ir Decission tree pasiekė geriausius rezultatus tiek matuojant pagal pirminį rodiklį tiek ir pagal antrinį, todėl juos nagrinėsime toliau individualiai. KNN ir Naive Bayes klasifikavo objektus beveik atsitiktinai. 
