@@ -165,3 +165,60 @@ P_e =
 
 \subsection{Algoritmų pasirinkimas}
 
+Norėdami išsiaiškinti, kurie algoritmai geriausiai klasifikuoja šios aibės objektus, atlikome tyrimą klasifikuodami penkiais skirtingais klasifikavimo algoritmais:
+
+\begin{itemize}
+    \item \textbf{Naive Bayes} – tikimybinis klasifikavimo algoritmas, pagrįstas Bayeso teorema ir požymių nepriklausomumo prielaida.
+
+    \item \textbf{KNN (K-Nearest Neighbors)} – klasifikavimo algoritmas, priskiriantis objektą tai klasei, kuriai priklauso dauguma artimiausių kaimynų.
+
+    \item \textbf{Decision Tree} – klasifikavimo algoritmas, sudarantis sprendimų medį, kuriame objektai klasifikuojami pagal nuoseklias požymių sąlygas.
+
+    \item \textbf{Random Forest} – ansamblinis algoritmas, jungiantis kelių sprendimų medžių rezultatus galutinei klasei nustatyti.
+
+    \item \textbf{SVM (RBF)} – klasifikavimo algoritmas, naudojantis radialinės bazinės funkcijos branduolį netiesiniams ryšiams tarp klasių atskirti.
+\end{itemize}
+
+Kiekvienas algoritmas buvo leistas su numatytaisiais parametrais:
+
+
+\begin{table}[ht]
+\centering
+\caption{Klasifikavimo algoritmų parametrai}
+\label{tab:algorithm_parameters}
+\begin{tabular}{|l|p{10cm}|}
+\hline
+\textbf{Algoritmas} & \textbf{Parametrai} \\
+\hline
+Naive Bayes (GaussianNB) &
+\texttt{var\_smoothing=1e-9} (numatytasis) \\
+\hline
+KNN (KNeighborsClassifier) &
+\texttt{n\_neighbors=5}, \texttt{weights='uniform'},
+\texttt{p=2} (Euklidinis atstumas),
+\texttt{algorithm='auto'} (numatytieji) \\
+\hline
+Decision Tree &
+\texttt{criterion='gini'}, \texttt{max\_depth=None},
+\texttt{min\_samples\_split=2},
+\texttt{min\_samples\_leaf=1},
+\texttt{class\_weight=None},
+\texttt{random\_state=42} \\
+\hline
+Random Forest &
+\texttt{n\_estimators=100} (nustatytas),
+\texttt{criterion='gini'}, \texttt{max\_depth=None},
+\texttt{bootstrap=True},
+\texttt{random\_state=42} \\
+\hline
+SVM (RBF) &
+\texttt{kernel='rbf'}, \texttt{C=1.0},
+\texttt{gamma='scale'},
+\texttt{decision\_function\_shape='ovr'},
+\texttt{random\_state=42} \\
+\hline
+\end{tabular}
+\end{table}
+
+Klasifikave objektus, gavome tokius rezultatus:
+
